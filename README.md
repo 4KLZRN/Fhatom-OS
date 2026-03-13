@@ -95,37 +95,6 @@ Fhatom age:  [ABRIR_APP:code] [ABRIR_APP:wt] → ambos abrem
 
 ---
 
-## Arquitetura
-
-```
-fhatom_v14.py
-│
-├── Motor de voz (edge_tts + pygame)
-│   └── Pipeline de streaming: 3 threads em paralelo
-│       ├── Thread A: recebe chunks do Gemini → quebra em frases
-│       ├── Thread B: gera MP3 de cada frase
-│       └── Thread C: toca os MP3 em sequência
-│
-├── Cérebro (Gemini 2.5 Flash)
-│   ├── Sessão de chat com contexto acumulado
-│   ├── Sistema de tags de controle no texto
-│   └── Modo agente: loop executa → recebe resultado → decide próximo passo
-│
-├── Memória (ChromaDB + TXT backup)
-│   ├── Busca semântica por similaridade
-│   └── Injeção automática de contexto relevante
-│
-├── Controle do PC (pyautogui + subprocess)
-│   └── Lista negra de comandos bloqueados
-│
-├── Pesquisa web (DuckDuckGo + BeautifulSoup)
-│   └── Leituras paralelas via ThreadPoolExecutor
-│
-└── Visão (Gemini Vision + YOLOv8 ONNX)
-    └── Detecção de mudança de tela antes de processar
-```
-
----
 
 ## Instalação
 
